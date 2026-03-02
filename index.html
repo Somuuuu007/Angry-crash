@@ -1,0 +1,92 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Angry Birds Crash</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <h1>Angry Birds Crash</h1>
+      <div class="phase-pill" id="phaseLabel">Betting Phase</div>
+    </header>
+
+    <section class="hud">
+      <div class="card">
+        <span>Balance</span>
+        <strong id="balance">1000.00</strong>
+      </div>
+      <div class="card">
+        <span>Current Bet</span>
+        <strong id="currentBet">0.00</strong>
+      </div>
+      <div class="card highlight">
+        <span>Multiplier</span>
+        <strong id="multiplier">1.00x</strong>
+      </div>
+      <div class="card">
+        <span>Potential Win</span>
+        <strong id="potentialWin">0.00</strong>
+      </div>
+    </section>
+
+    <div class="main-row">
+      <div class="game-col">
+        <section class="game-stage" id="stage">
+          <!-- World container: everything that scrolls with the camera -->
+          <div class="world" id="world">
+            <div class="slingshot" aria-hidden="true">
+              <div class="fork left"></div>
+              <div class="fork right"></div>
+              <div class="band"></div>
+            </div>
+          </div>
+
+          <!-- Bird & multiplier stay in screen-space (don't scroll) -->
+          <div class="bird" id="bird" aria-hidden="true">
+            <div class="eye"></div>
+            <div class="beak"></div>
+            <div class="brow"></div>
+          </div>
+
+          <div class="multiplier-float" id="multiplierFloat">1.00x</div>
+        </section>
+
+        <section class="controls">
+          <label>
+            Bet Amount
+            <input id="betInput" type="number" min="1" step="1" value="50" />
+          </label>
+          <button id="placeBetBtn">Place Bet</button>
+          <button id="cashOutBtn" disabled>Cash Out</button>
+        </section>
+
+        <p class="status" id="statusText">Place your bet to start the round.</p>
+      </div>
+
+      <aside class="history-panel">
+        <h2>Bet History</h2>
+        <div class="history-table-wrap">
+          <table class="history-table" id="historyTable">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Bet</th>
+                <th>Crash</th>
+                <th>Result</th>
+              </tr>
+            </thead>
+            <tbody id="historyBody">
+            </tbody>
+          </table>
+          <p class="history-empty" id="historyEmpty">No rounds played yet.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

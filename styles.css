@@ -1,0 +1,232 @@
+﻿:root {
+  --bg-top: #98d9ff;
+  --bg-bottom: #dff8ff;
+  --panel: #ffffffee;
+  --ink: #1a2b37;
+  --accent: #f04b3d;
+  --accent-dark: #bf2f24;
+  --green: #67c34a;
+  --green-dark: #3f8e2b;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 60%, #c6eea4 60%, #8fc85e 100%);
+}
+
+.app { width: min(1400px, 96vw); margin: 1rem auto; display: grid; gap: .8rem; }
+
+/* Main row: game 3/4, history 1/4 */
+.main-row { display: grid; grid-template-columns: 3fr 1fr; gap: .8rem; }
+.game-col { display: grid; gap: .8rem; }
+
+.topbar {
+  display: flex; justify-content: space-between; align-items: center;
+  background: var(--panel); padding: .8rem 1rem; border-radius: 14px;
+  box-shadow: 0 8px 20px #0000001a;
+}
+
+.topbar h1 { margin: 0; font-size: clamp(1.1rem, 2.2vw, 1.8rem); }
+
+.phase-pill { background: #1d5f9f; color: #fff; padding: .45rem .85rem; border-radius: 999px; font-weight: 700; }
+
+.hud { display: grid; grid-template-columns: repeat(4, 1fr); gap: .6rem; }
+
+.card {
+  background: var(--panel); border-radius: 12px; padding: .7rem .8rem; display: grid; gap: .2rem;
+  box-shadow: 0 8px 20px #00000010;
+}
+
+.card span { font-size: .85rem; opacity: .78; }
+.card strong { font-size: 1.2rem; }
+.card.highlight { background: linear-gradient(145deg, #ffe6a8, #ffd06a); }
+
+.game-stage {
+  position: relative; min-height: 420px; border-radius: 16px; overflow: hidden;
+  background: linear-gradient(180deg, #8ad8ff 0%, #c4f1ff 68%, #97d569 68%, #7cb44d 100%);
+  box-shadow: inset 0 -10px 20px #00000022, 0 10px 28px #00000026;
+}
+
+/* World layer — translated left by JS to create camera scrolling */
+.world {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  will-change: transform;
+}
+
+/* Slingshot: Y-shape — tall trunk, short angled prongs on top */
+.slingshot { position: absolute; left: 60px; bottom: 32%; width: 40px; height: 75px; }
+
+/* Trunk — single post forming the handle */
+.slingshot::before {
+  content: ""; position: absolute; left: 50%; bottom: 0; transform: translateX(-50%);
+  width: 10px; height: 45px; border-radius: 4px 4px 6px 6px;
+  background: linear-gradient(90deg, #b87440, #8b5228, #b87440);
+}
+
+/* Prongs — short arms that split out from the trunk top */
+.fork {
+  position: absolute; bottom: 41px; width: 10px; height: 38px; border-radius: 5px;
+  background: linear-gradient(90deg, #b87440, #8b5228, #b87440);
+}
+.fork.left  { left: 10px;  transform: rotate(-26deg); transform-origin: bottom center; }
+.fork.right { right: 10px; transform: rotate(26deg);  transform-origin: bottom center; }
+
+/* Elastic band stretched between prong tips */
+.band {
+  position: absolute; left: -1px; right: -1px; top: 0; height: 3px;
+  background: #2a1508; border-radius: 4px;
+}
+
+.bird {
+  position: absolute; left: 100px; bottom: 112px; width: 62px; aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 32%, #ff8a80 0 20%, var(--accent) 42%, var(--accent-dark) 100%);
+  box-shadow: 0 4px 10px #00000033;
+}
+
+/* white eye area */
+.bird::before {
+  content: ""; position: absolute; width: 16px; height: 16px; border-radius: 50%;
+  background: #fff; left: 22px; top: 15px;
+  box-shadow: 0 0 0 1px #00000015;
+}
+
+/* tail feathers */
+.bird::after {
+  content: ""; position: absolute; left: -14px; top: 22px;
+  width: 18px; height: 20px;
+  background: #2d1914;
+  clip-path: polygon(100% 20%, 0 0, 30% 50%, 0 100%, 100% 80%);
+}
+
+.bird .eye { position: absolute; width: 7px; height: 7px; border-radius: 50%; background: #000; left: 29px; top: 19px; z-index: 1; }
+.beak {
+  position: absolute; width: 20px; height: 14px; right: -10px; top: 24px;
+  background: linear-gradient(180deg, #ffd164, #ec9828);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+.brow { position: absolute; width: 24px; height: 5px; background: #2d1914; border-radius: 8px; left: 16px; top: 11px; transform: rotate(-14deg); }
+
+.multiplier-float {
+  position: absolute; font-size: 1.05rem; font-weight: 800; color: #132;
+  background: #fffde2d9; border: 2px solid #ffcf4b; border-radius: 999px;
+  padding: .22rem .58rem; pointer-events: none; opacity: 0;
+}
+
+.pig {
+  position: absolute; width: 58px; aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle at 30% 28%, #b8f58f 0 24%, var(--green) 44%, var(--green-dark) 100%);
+  box-shadow: 0 4px 8px #00000022;
+}
+
+.pig::before, .pig::after {
+  content: ""; position: absolute; width: 16px; height: 16px;
+  background: radial-gradient(circle at 40% 40%, var(--green), var(--green-dark));
+  border-radius: 50%; top: -6px;
+}
+.pig::before { left: 6px; }
+.pig::after { right: 6px; }
+
+.pig .snout { position: absolute; width: 24px; height: 18px; background: #8dd06a; border-radius: 12px; left: 50%; top: 28px; transform: translateX(-50%); }
+.pig .snout::before, .pig .snout::after {
+  content: ""; position: absolute; width: 5px; height: 6px; background: #3b6c2a; border-radius: 50%; top: 6px;
+}
+.pig .snout::before { left: 5px; }
+.pig .snout::after { right: 5px; }
+.pig .eye.left,
+.pig .eye.right {
+  position: absolute; width: 8px; height: 8px; border-radius: 50%; background: #000; top: 18px; z-index: 1;
+}
+.pig .eye.left { left: 14px; }
+.pig .eye.right { right: 14px; }
+
+.pig-hit { animation: hit-pop .35s ease forwards; }
+@keyframes hit-pop {
+  0% { transform: scale(1); }
+  30% { transform: scale(1.18); }
+  100% { transform: scale(0); opacity: 0; }
+}
+
+/* Trail dot — dotted path left behind the bird */
+.trail-dot {
+  position: absolute; width: 4px; height: 4px; border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(255, 200, 80, 0.95);
+  pointer-events: none; z-index: 2;
+  transform: translate(-50%, -50%);
+}
+
+/* Projectile — small rock shot by pigs */
+.projectile {
+  position: absolute; width: 12px; height: 12px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #8a8a8a, #4a4a4a);
+  box-shadow: 0 2px 4px #00000044;
+  z-index: 5; pointer-events: none;
+}
+
+/* Brief flash on the pig that fires */
+.pig-fire { animation: pig-flash .25s ease; }
+@keyframes pig-flash {
+  0%   { filter: brightness(1); }
+  40%  { filter: brightness(1.6); }
+  100% { filter: brightness(1); }
+}
+
+.controls {
+  display: flex; flex-wrap: wrap; align-items: end; gap: .6rem;
+  background: var(--panel); border-radius: 12px; padding: .75rem;
+}
+.controls label { display: grid; gap: .3rem; font-weight: 700; }
+.controls input {
+  width: 130px; padding: .5rem; border-radius: 8px; border: 1px solid #9dc2d9; font: inherit;
+}
+
+button {
+  border: none; padding: .6rem .95rem; border-radius: 10px; font: inherit; font-weight: 700; cursor: pointer;
+  color: #fff; background: #1e70b8;
+}
+button#cashOutBtn { background: #2e9f4b; }
+button:disabled { cursor: not-allowed; opacity: .5; }
+
+.status { margin: 0; background: #ffffffcf; padding: .75rem; border-radius: 10px; font-weight: 600; }
+
+/* ── Bet History Panel ── */
+.history-panel {
+  background: var(--panel); border-radius: 14px; padding: .8rem 1rem;
+  box-shadow: 0 8px 20px #0000001a;
+  display: flex; flex-direction: column; overflow: hidden;
+}
+.history-panel h2 { margin: 0 0 .6rem; font-size: 1.1rem; }
+.history-table-wrap { flex: 1; overflow-y: auto; }
+.history-table {
+  width: 100%; border-collapse: collapse; font-size: .85rem;
+}
+.history-table th {
+  text-align: left; padding: .4rem .5rem; border-bottom: 2px solid #d6e8f0;
+  font-size: .78rem; opacity: .7; position: sticky; top: 0; background: var(--panel);
+}
+.history-table td { padding: .45rem .5rem; border-bottom: 1px solid #e8f0f4; }
+.history-table tr:last-child td { border-bottom: none; }
+.history-table .result-win { color: #2e9f4b; font-weight: 700; }
+.history-table .result-loss { color: var(--accent); font-weight: 700; }
+.history-empty { font-size: .85rem; opacity: .5; text-align: center; margin-top: 2rem; }
+
+@media (max-width: 900px) {
+  .main-row { grid-template-columns: 1fr; }
+  .history-panel { max-height: 250px; }
+  .hud { grid-template-columns: repeat(2, 1fr); }
+  .game-stage { min-height: 350px; }
+  .slingshot { left: 30px; transform: scale(.8); transform-origin: bottom left; }
+  .bird { left: 40px; width: 52px; }
+}
+
+@media (max-width: 520px) {
+  .hud { grid-template-columns: 1fr; }
+  .controls { align-items: stretch; }
+  .controls label, .controls input, .controls button { width: 100%; }
+}
